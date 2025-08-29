@@ -3,8 +3,8 @@
 # =============================
 # Add your BrowserStack userName and accessKey here or set BROWSERSTACK_USERNAME and
 # BROWSERSTACK_ACCESS_KEY as env variables
-userName: 
-accessKey: 
+userName: shrikrishna_Mrah7n
+accessKey: P47QYxGF8sbM7ZDXNtBE
 
 # ======================
 # BrowserStack Reporting
@@ -27,9 +27,10 @@ buildIdentifier: '#${BUILD_NUMBER}' # Supports strings along with either/both ${
 # Platforms object contains all the browser / device combinations you want to test on.
 # Entire list available here -> (https://www.browserstack.com/list-of-browsers-and-platforms/automate)
 platforms:
-  - browserName: chrome
-    osVersion: 12.0
-    deviceName: Samsung Galaxy S22 Ultra
+  - browserName: playwright-webkit
+    os: OS X
+    osVersion: Sonoma
+    browserVersion: 18
   
 
 # =======================

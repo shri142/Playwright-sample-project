@@ -6,29 +6,22 @@
 //   expect(title).toContain('BrowserStack Local');
 // });
 const { test, expect } = require('@playwright/test');
-test('BstackDemo Permissions', async ({ browser, browserName }) => {
-  // Create a new context and grant permissions
-  const context = await browser.newContext();
-  await context.grantPermissions(['geolocation', 'camera', 'microphone'], {
-    origin: 'https://permission.site/'
+test('verify Basic Authentication', async ({ }) => {
+  // const browser = await launch({ headless: false });
+  await page.waitForTimeout(20000);
+  // Provide the credentials in the browser context itself
+  const context = await browser.newContext({
+      httpCredentials: {
+          username: 'authorized',
+          password: 'password001'
+      }
   });
+
   const page = await context.newPage();
-  try {
-  
-    await page.goto("https://permission.site/");
-    // await page.click('#microphone');
-    await page.pause(); // Optional: Remove for CI runs
-    await page.click('#location');
-    await page.waitForTimeout(20000);
-    await page.pause();
-    await page.waitForTimeout(20000);
-  } catch (e) {
-    console.error(':x: Test failed:', e);
-    await page.evaluate(_ => {}, `browserstack_executor: ${JSON.stringify({
-      action: 'setSessionStatus',
-      arguments: { status: 'failed', reason: 'Test failed' }
-    })}`);
-  } finally {
-    await context.close();
-  }
+  await page.waitForTimeout(20000);
+  await page.goto('https://the-internet.herokuapp.com/basic_auth');
+  await page.waitForTimeout(20000);
+  // Your test assertions or further actions go here
+
+  await browser.close();
 });

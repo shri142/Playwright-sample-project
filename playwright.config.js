@@ -27,5 +27,16 @@ const config = {
     },
   ],
 };
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  use: {
+    browserName: 'webkit', // Safari on Automate
+    httpCredentials: {
+      username: 'authorized',
+      password: 'password001',
+    },
+  },
+});
 
 module.exports = config;
